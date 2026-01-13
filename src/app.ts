@@ -39,4 +39,4 @@ app.get("/", (_: Request, res: Response) => {
   res.send("VAT Companion API v1.0");
 });
 
-app.use("/", routes);
+app.use("/api", routes);
