@@ -82,14 +82,18 @@ export default function Account() {
 
   return (
     <div className="px-4 sm:px-0">
-      <div className="mb-8 flex justify-between items-center">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900">Account Summary</h1>
-          <p className="mt-2 text-sm text-gray-600">
-            VAT tax summary and calculations
-          </p>
+      <div className="mb-8 flex flex-wrap justify-between items-center">
+        <div className="flex items-center gap-2">
+          <div>
+            <h1 className="text-3xl font-bold text-gray-900">
+              Account Summary
+            </h1>
+            <p className="mt-2 text-sm text-gray-600">
+              VAT tax summary and calculations
+            </p>
+          </div>
         </div>
-        <div className="flex gap-3">
+        <div className=" w-full md:w-auto flex justify-between gap-3 mt-4 md:mt-0">
           <button
             onClick={fetchSummary}
             disabled={loading}

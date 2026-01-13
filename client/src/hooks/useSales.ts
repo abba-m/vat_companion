@@ -9,28 +9,25 @@ export function useSales() {
   const query = useQuery<Sale[]>({
     queryKey: SALES_QUERY_KEY,
     queryFn: async () => {
-      const cached = queryClient.getQueryData<Sale[]>(SALES_QUERY_KEY);
-      return cached || [];
+      const response = await saleApi.getAll();
+      return response.data.data || [];
     },
-    initialData: [],
+    refetchOnWindowFocus: true,
+    gcTime: 60 * 1000 * 10, // 10 minutes
+    staleTime: 60 * 1000 * 5, // 5 minutes
   });
 
   const createMutation = useMutation({
     mutationFn: (data: SaleRequest) => saleApi.create(data),
-    onSuccess: (response) => {
-      queryClient.setQueryData<Sale[]>(SALES_QUERY_KEY, (old = []) => [
-        ...old,
-        response.data.data,
-      ]);
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: SALES_QUERY_KEY });
     },
   });
 
   const deleteMutation = useMutation({
     mutationFn: (id: number) => saleApi.delete(id),
-    onSuccess: (_, id) => {
-      queryClient.setQueryData<Sale[]>(SALES_QUERY_KEY, (old = []) =>
-        old.filter((sale) => sale.id !== id)
-      );
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: SALES_QUERY_KEY });
     },
   });
 

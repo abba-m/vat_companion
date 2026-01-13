@@ -44,6 +44,7 @@ export interface AccountSummary {
 }
 
 export const saleApi = {
+  getAll: () => api.get<{ success: boolean; data: Sale[] }>("/sales"),
   create: (data: SaleRequest) =>
     api.post<{ success: boolean; data: Sale }>("/sale", data),
   delete: (id: number) =>
@@ -53,6 +54,7 @@ export const saleApi = {
 };
 
 export const purchaseApi = {
+  getAll: () => api.get<{ success: boolean; data: Purchase[] }>("/purchases"),
   create: (data: PurchaseRequest) =>
     api.post<{ success: boolean; data: Purchase }>("/purchase", data),
   delete: (id: number) =>

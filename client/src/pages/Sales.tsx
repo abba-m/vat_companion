@@ -3,6 +3,7 @@ import { useSales } from "../hooks/useSales";
 import type { SaleRequest } from "../services/api";
 import { AxiosError } from "axios";
 import { formatAmount } from "../lib/utils";
+import { Trash2 } from "lucide-react";
 
 export default function Sales() {
   const { sales, isLoading, error, createSale, deleteSale } = useSales();
@@ -176,7 +177,7 @@ export default function Sales() {
                         onClick={() => handleDelete(sale.id)}
                         disabled={isLoading}
                         className="text-red-600 hover:text-red-900 disabled:opacity-50">
-                        Delete
+                        <Trash2 className="w-4 h-4" />
                       </button>
                     </td>
                   </tr>
