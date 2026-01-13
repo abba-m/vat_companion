@@ -109,6 +109,70 @@ describe("Sale Controller", () => {
     });
   });
 
+  describe("GET /sales", () => {
+    it("should get all sales", async () => {
+      await Sale.create({
+        itemName: "Sale 1",
+        amount: 100,
+        vatAmount: 7.5,
+        totalAmount: 107.5,
+      });
+
+      await Sale.create({
+        itemName: "Sale 2",
+        amount: 200,
+        vatAmount: 15,
+        totalAmount: 215,
+      });
+
+      const response = await request(app).get("/sales").expect(200);
+
+      expect(response.body.success).toBe(true);
+      expect(Array.isArray(response.body.data)).toBe(true);
+      expect(response.body.data.length).toBe(2);
+      expect(response.body.data[0]).toHaveProperty("id");
+      expect(response.body.data[0]).toHaveProperty("itemName");
+      expect(response.body.data[0]).toHaveProperty("amount");
+      expect(response.body.data[0]).toHaveProperty("vatAmount");
+      expect(response.body.data[0]).toHaveProperty("totalAmount");
+      expect(response.body.data[0]).toHaveProperty("createdAt");
+      expect(response.body.data[0]).toHaveProperty("updatedAt");
+    });
+
+    it("should return empty array when no sales exist", async () => {
+      const response = await request(app).get("/sales").expect(200);
+
+      expect(response.body.success).toBe(true);
+      expect(Array.isArray(response.body.data)).toBe(true);
+      expect(response.body.data.length).toBe(0);
+    });
+
+    it("should return sales ordered by creation date descending", async () => {
+      const sale1 = await Sale.create({
+        itemName: "Sale 1",
+        amount: 100,
+        vatAmount: 7.5,
+        totalAmount: 107.5,
+      });
+
+      await new Promise((resolve) => setTimeout(resolve, 10));
+
+      const sale2 = await Sale.create({
+        itemName: "Sale 2",
+        amount: 200,
+        vatAmount: 15,
+        totalAmount: 215,
+      });
+
+      const response = await request(app).get("/sales").expect(200);
+
+      expect(response.body.success).toBe(true);
+      expect(response.body.data.length).toBe(2);
+      expect(response.body.data[0].id).toBe(sale2.id);
+      expect(response.body.data[1].id).toBe(sale1.id);
+    });
+  });
+
   describe("DELETE /sale", () => {
     it("should delete a sale by id", async () => {
       const sale = await Sale.create({
@@ -238,6 +302,70 @@ describe("Purchase Controller", () => {
         .expect(400);
 
       expect(response.body.statusCode).toBe(400);
+    });
+  });
+
+  describe("GET /purchases", () => {
+    it("should get all purchases", async () => {
+      await Purchase.create({
+        itemName: "Purchase 1",
+        amount: 100,
+        vatAmount: 7.5,
+        totalAmount: 107.5,
+      });
+
+      await Purchase.create({
+        itemName: "Purchase 2",
+        amount: 200,
+        vatAmount: 15,
+        totalAmount: 215,
+      });
+
+      const response = await request(app).get("/purchases").expect(200);
+
+      expect(response.body.success).toBe(true);
+      expect(Array.isArray(response.body.data)).toBe(true);
+      expect(response.body.data.length).toBe(2);
+      expect(response.body.data[0]).toHaveProperty("id");
+      expect(response.body.data[0]).toHaveProperty("itemName");
+      expect(response.body.data[0]).toHaveProperty("amount");
+      expect(response.body.data[0]).toHaveProperty("vatAmount");
+      expect(response.body.data[0]).toHaveProperty("totalAmount");
+      expect(response.body.data[0]).toHaveProperty("createdAt");
+      expect(response.body.data[0]).toHaveProperty("updatedAt");
+    });
+
+    it("should return empty array when no purchases exist", async () => {
+      const response = await request(app).get("/purchases").expect(200);
+
+      expect(response.body.success).toBe(true);
+      expect(Array.isArray(response.body.data)).toBe(true);
+      expect(response.body.data.length).toBe(0);
+    });
+
+    it("should return purchases ordered by creation date descending", async () => {
+      const purchase1 = await Purchase.create({
+        itemName: "Purchase 1",
+        amount: 100,
+        vatAmount: 7.5,
+        totalAmount: 107.5,
+      });
+
+      await new Promise((resolve) => setTimeout(resolve, 10));
+
+      const purchase2 = await Purchase.create({
+        itemName: "Purchase 2",
+        amount: 200,
+        vatAmount: 15,
+        totalAmount: 215,
+      });
+
+      const response = await request(app).get("/purchases").expect(200);
+
+      expect(response.body.success).toBe(true);
+      expect(response.body.data.length).toBe(2);
+      expect(response.body.data[0].id).toBe(purchase2.id);
+      expect(response.body.data[1].id).toBe(purchase1.id);
     });
   });
 

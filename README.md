@@ -68,6 +68,29 @@ The API will be available at `http://localhost:3000`
 
 ## API Endpoints
 
+### GET /sales
+Get all sales records.
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "id": 1,
+      "itemName": "Product Name",
+      "amount": 100,
+      "vatAmount": 7.5,
+      "totalAmount": 107.5,
+      "createdAt": "2024-01-01T00:00:00.000Z",
+      "updatedAt": "2024-01-01T00:00:00.000Z"
+    }
+  ]
+}
+```
+
+**Note:** Results are ordered by creation date (newest first).
+
 ### POST /sale
 Create a new sale record.
 
@@ -94,6 +117,45 @@ Create a new sale record.
 }
 ```
 
+### DELETE /sale
+Delete a sale record by ID.
+
+**Query Parameters:**
+- `id` (required): Sale ID
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": {
+    "message": "Sale deleted successfully"
+  }
+}
+```
+
+### GET /purchases
+Get all purchase records.
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "id": 1,
+      "itemName": "Product Name",
+      "amount": 200,
+      "vatAmount": 15,
+      "totalAmount": 215,
+      "createdAt": "2024-01-01T00:00:00.000Z",
+      "updatedAt": "2024-01-01T00:00:00.000Z"
+    }
+  ]
+}
+```
+
+**Note:** Results are ordered by creation date (newest first).
+
 ### POST /purchase
 Create a new purchase record.
 
@@ -106,17 +168,35 @@ Create a new purchase record.
 }
 ```
 
-### DELETE /sale
-Delete a sale record by ID.
-
-**Query Parameters:**
-- `id` (required): Sale ID
+**Response:**
+```json
+{
+  "success": true,
+  "data": {
+    "id": 1,
+    "itemName": "Product Name",
+    "amount": 200,
+    "vatAmount": 15,
+    "totalAmount": 215
+  }
+}
+```
 
 ### DELETE /purchase
 Delete a purchase record by ID.
 
 **Query Parameters:**
 - `id` (required): Purchase ID
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": {
+    "message": "Purchase deleted successfully"
+  }
+}
+```
 
 ### GET /account
 Get VAT account summary.

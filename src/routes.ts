@@ -2,7 +2,9 @@ import { Router } from "express";
 import { PurchaseSchema, SaleSchema } from "./interfaces/schema";
 import { validateRequest } from "./utils";
 import {
+  getSales,
   addSale,
+  getPurchases,
   addPurchase,
   deleteSale,
   deletePurchase,
@@ -12,8 +14,10 @@ import {
 
 const router = Router();
 
+router.get("/sales", getSales);
 router.post("/sale", validateRequest(SaleSchema), addSale);
 
+router.get("/purchases", getPurchases);
 router.post("/purchase", validateRequest(PurchaseSchema), addPurchase);
 
 router.delete("/sale", deleteSale);

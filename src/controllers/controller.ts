@@ -17,6 +17,33 @@ const calculateTotalAmount = (amount: number, vatAmount: number): number => {
   return Number((amount + vatAmount).toFixed(2));
 };
 
+export const getSales = async (req: Request, res: Response) => {
+  try {
+    const sales = await Sale.findAll({
+      order: [["createdAt", "DESC"]],
+    });
+
+    const formattedSales = sales.map((sale) => ({
+      id: sale.id,
+      itemName: sale.itemName,
+      amount: Number(sale.amount),
+      vatAmount: Number(sale.vatAmount),
+      totalAmount: Number(sale.totalAmount),
+      createdAt: sale.createdAt,
+      updatedAt: sale.updatedAt,
+    }));
+
+    const response = new SuccessResponse(formattedSales);
+    return res.status(200).json(response.toJSON());
+  } catch (error: any) {
+    const errorResponse = new ErrorResponse(
+      "Failed to fetch sales",
+      error.message
+    ).setStatus(500);
+    return res.status(errorResponse.status).json(errorResponse.toJSON());
+  }
+};
+
 export const addSale = async (req: Request, res: Response) => {
   try {
     const validatedData = SaleSchema.parse(req.body);
@@ -44,6 +71,33 @@ export const addSale = async (req: Request, res: Response) => {
   } catch (error: any) {
     const errorResponse = new ErrorResponse(
       "Failed to create sale",
+      error.message
+    ).setStatus(500);
+    return res.status(errorResponse.status).json(errorResponse.toJSON());
+  }
+};
+
+export const getPurchases = async (req: Request, res: Response) => {
+  try {
+    const purchases = await Purchase.findAll({
+      order: [["createdAt", "DESC"]],
+    });
+
+    const formattedPurchases = purchases.map((purchase) => ({
+      id: purchase.id,
+      itemName: purchase.itemName,
+      amount: Number(purchase.amount),
+      vatAmount: Number(purchase.vatAmount),
+      totalAmount: Number(purchase.totalAmount),
+      createdAt: purchase.createdAt,
+      updatedAt: purchase.updatedAt,
+    }));
+
+    const response = new SuccessResponse(formattedPurchases);
+    return res.status(200).json(response.toJSON());
+  } catch (error: any) {
+    const errorResponse = new ErrorResponse(
+      "Failed to fetch purchases",
       error.message
     ).setStatus(500);
     return res.status(errorResponse.status).json(errorResponse.toJSON());
