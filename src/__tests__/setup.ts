@@ -14,3 +14,11 @@ afterEach(async () => {
 afterAll(async () => {
   await sequelize.close();
 });
+
+describe("VAT Companion API", () => {
+  describe("API Test Init", () => {
+    it("should init API test", () => {
+      expect(true).toBe(true);
+    });
+  });
+});
